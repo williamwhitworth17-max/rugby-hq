@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17100c"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script><title>Rugby Performance HQ</title>
+<html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0E0C0B"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><title>Rugby Performance HQ</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{color-scheme:dark;--bg:#17100c;--card:#241811;--card2:#2E2018;--tx:#F3E7DA;--mu:#A8917A;--ac:#DFC7B3;--ok:#9cc59c;--bad:#e0806f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#0E0C0B;--card:#181412;--card2:#1f1916;--tx:#F3E7DA;--mu:#9A8C80;--ac:#BFA184;--ok:#9cc59c;--bad:#e0806f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:radial-gradient(120% 60% at 50% 0,#2E2018 0,var(--bg) 60%) fixed;letter-spacing:.005em;color:var(--tx);font:16px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding-bottom:80px}
+body{margin:0;background:var(--bg);letter-spacing:.005em;color:var(--tx);font:16px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding-bottom:80px}
 main{max-width:720px;margin:0 auto;padding:12px}
 h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:10px 0 14px}h3{font-size:13px;margin:0 0 6px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
-.card{background:linear-gradient(160deg,#2a1c14,var(--card));border:1px solid #3a2a20;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px #0006}
+.card{background:var(--card);border:1px solid #2A2321;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.k{background:var(--card2);border:1px solid #3a2a20;border-radius:16px;padding:12px}.k b{display:block;font-size:22px}.k span{font-size:12px;color:var(--mu)}
-input,select,textarea,button{font:inherit;color:var(--tx);background:var(--card2);border:1px solid #4a3628;border-radius:10px;padding:12px;width:100%;min-height:46px}
+.k{background:var(--card2);border:1px solid #2A2321;border-radius:16px;padding:12px}.k b{display:block;font-size:22px}.k span{font-size:12px;color:var(--mu)}
+input,select,textarea,button{font:inherit;color:var(--tx);background:var(--card2);border:1px solid #3a302c;border-radius:10px;padding:12px;width:100%;min-height:46px}
 textarea{min-height:70px}label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
-button{background:var(--ac);color:#2E2018;border:0;font-weight:700;cursor:pointer}button.g{background:var(--card2);color:var(--tx);border:1px solid #4a3628;font-weight:500}
+button{background:var(--ac);color:#14100d;border:0;font-weight:700;cursor:pointer}button.g{background:var(--card2);color:var(--tx);border:1px solid #3a302c;font-weight:500}
 button.s{width:auto;min-height:34px;padding:4px 10px;font-size:13px}
-nav{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:fixed;bottom:0;left:0;right:0;background:#120b08;display:flex;border-top:1px solid #3a2a20;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-nav a{flex:1;text-align:center;padding:10px 0;font-size:10px;color:var(--mu)}nav a.on{color:var(--ac)}nav a i{display:block;font-style:normal;font-size:19px}
-.row{display:flex;gap:6px;align-items:center;margin:4px 0}.row>*{min-width:0}.row input{padding:8px;min-height:42px;text-align:center;width:auto;flex:1}input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;text-align:left}.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{min-height:40px;padding:6px;font-size:14px}button.g.on{background:var(--ac);color:#2E2018;border-color:var(--ac);font-weight:700}
-.m{color:var(--mu);font-size:13px}.w{color:var(--bad)}.o{color:var(--ok)}.tag{font-size:11px;background:#3a2a20;color:var(--ac);border-radius:6px;padding:1px 6px}
-.li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #3a2a20;font-size:14px}
-svg text{fill:#A8917A;font-size:10px}
+nav{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:fixed;bottom:0;left:0;right:0;background:#0E0C0B;display:flex;border-top:1px solid #2A2321;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav a{flex:1;text-align:center;padding:10px 0;font-size:10px;color:var(--mu)}nav a.on{color:var(--ac)}nav a i{display:block;font-style:normal;font-size:24px;line-height:1.2}
+.row{display:flex;gap:6px;align-items:center;margin:4px 0}.row>*{min-width:0}.row input{padding:8px;min-height:42px;text-align:center;width:auto;flex:1}input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;text-align:left}.hero{background:#7B5A43;border-color:#8f6b52}.hero h3{color:#DFC7B3}.hero .m{color:#F3E7DA}.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{min-height:40px;padding:6px;font-size:14px}button.g.on{background:var(--ac);color:#14100d;border-color:var(--ac);font-weight:700}
+.m{color:var(--mu);font-size:13px}.w{color:var(--bad)}.o{color:var(--ok)}.tag{font-size:11px;background:#2A2321;color:var(--ac);border-radius:6px;padding:1px 6px}
+.li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #2A2321;font-size:14px}
+svg text{fill:#9A8C80;font-size:10px}
 </style></head><body><main id="app"></main><nav id="nav"></nav>
 <script>
 const $=s=>document.querySelector(s);
@@ -48,7 +48,7 @@ async function auth(su){const c={email:$('#em').value.trim(),password:$('#pw').v
 async function out(){await sb.auth.signOut();user=null;render()}
 function hdr(){const e=$('#sy');if(e)e.textContent=sync==='synced'?'● synced':'○ '+sync}
 // ---------- charts ----------
-let cid=0;function chart(pts,col='#DFC7B3',h=120,line2){if(pts.length<2)return'<div class="m">Log 2+ entries to see a chart.</div>';const W=320,p=22;
+let cid=0;function chart(pts,col='#BFA184',h=120,line2){if(pts.length<2)return'<div class="m">Log 2+ entries to see a chart.</div>';const W=320,p=22;
  const all=pts.map(x=>x[1]).concat((line2||[]).map(x=>x[1]));let mn=Math.min(...all),mx=Math.max(...all);if(mn===mx){mn-=1;mx+=1}
  const X=i=>p+i*(W-p-6)/(pts.length-1),Y=v=>h-14-(v-mn)*(h-26)/(mx-mn);
  const path=a=>a.map((q,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(q[1]).toFixed(1)).join('');
@@ -119,11 +119,11 @@ function home(){const t=today(),ws=mondayOf(t),we=dAdd(ws,6);const inW=r=>r.date
  const days={1:'Lower strength (gym)',2:'Pull & stability (AM) + rugby training (eve)',3:'Aerobic conditioning + core/glutes',4:'Power & posterior (AM) + rugby training (eve)',5:'Rest / mobility',6:'Match day (only if cleared)',0:'Recovery & weekly review'};
  const nd=new Date().getDay();const flagged=inj&&(+inj.pain>0||+inj.am>0||/not|non/i.test(inj.clear||''));
  const bestNow=Object.keys(S.set.pbs).map(n=>{const b=bestOf(n);return[n,S.set.pbs[n],b.length?b[b.length-1][1]:null]});
- return`<h2>Rugby Performance HQ</h2><div class="card"><h3>Block ${blk} · Week ${bw}/4 ${bw===4?'· DELOAD (cut gym volume 30–40%)':''}</h3><div class="m">Today: ${days[nd]}</div></div>
+ return`<h2>Rugby Performance HQ</h2><div class="card hero"><h3>Block ${blk} · Week ${bw}/4 ${bw===4?'· DELOAD (cut gym volume 30–40%)':''}</h3><div class="m">Today: ${days[nd]}</div></div>
  <div class="grid"><div class="k"><span>Gym this week</span><b>${gw}/3–4</b></div><div class="k"><span>Conditioning min</span><b>${cw.reduce((a,r)=>a+(+r.min||0),0)}</b></div>
  <div class="k"><span>Latest weight</span><b>${body.length?f1(body.slice(-1)[0][1])+'kg':'–'}</b></div><div class="k"><span>7-day avg</span><b>${last7.length?f1(avg(last7))+'kg':'–'}</b></div>
  <div class="k"><span>Waist</span><b>${waist?waist[1]+'cm':'–'}</b></div><div class="k"><span>Protein 7d avg (${S.set.pMin}–${S.set.pMax})</span><b>${pr.length?Math.round(avg(pr))+'g':'–'}</b></div></div>
- <div class="card" style="margin-top:12px"><h3>Bodyweight (solid) vs 7-day avg (dashed)</h3>${chart(body,'#DFC7B3',130,roll)}</div>
+ <div class="card" style="margin-top:12px"><h3>Bodyweight (solid) vs 7-day avg (dashed)</h3>${chart(body,'#BFA184',130,roll)}</div>
  <div class="card"><h3>Injury / recovery</h3>${inj?`<div class="${flagged?'w':'o'}">${esc(inj.area)}: pain ${inj.pain||0}, ${esc(inj.clear||'')} (${inj.date})</div>`:'<div class="m">No injury entries yet — log your rib status first.</div>'}<div class="m">${rc?`Recovery ${rc.rec||'–'}/10 · sleep ${rc.sleep||'–'}h · energy ${rc.energy||'–'}/10 (${rc.date})`:''}</div></div>
  <div class="card"><h3>Strength: historical PB vs current e1RM</h3>${bestNow.map(([n,p,c])=>`<div class="li"><span>${n}</span><span class="m">PB ${p}kg · now ${c?c+'kg':'unmeasured'}</span></div>`).join('')}</div>
  <div class="card"><h3>Last match</h3>${m?esc(C.match.lab(m))+` <div class="m">${m.date}</div>`:'<div class="m">None logged.</div>'}<div class="m">Rugby training attendance is logged under Conditioning → “Rugby-specific”.</div></div>`}
@@ -149,15 +149,15 @@ function stats(){const cut=gp?dAdd(today(),-gp):'';let pts=[],l2=null,ctl='',uni
  pts=pts.filter(x=>x[0]>=cut);const v=pts.map(x=>x[1]),last=v[v.length-1],ch=v.length>1?last-v[0]:null;
  return`<h2>Stats</h2><div class="seg">${[['gym','Gym'],['body','Body'],['rug','Rugby']].map(([k,t])=>`<button class="g ${gs===k?'on':''}" onclick="gs='${k}';render()">${t}</button>`).join('')}</div>
  <div class="card">${ctl}<div class="seg" style="margin-top:10px">${[[7,'1W'],[30,'1M'],[182,'6M'],[0,'All']].map(([d,t])=>`<button class="g ${gp===d?'on':''}" onclick="gp=${d};render()">${t}</button>`).join('')}</div>
- ${chart(pts,'#DFC7B3',170,l2)}${l2?'<div class="m">Solid = daily · dashed = 7-day average</div>':''}</div>
+ ${chart(pts,'#BFA184',170,l2)}${l2?'<div class="m">Solid = daily · dashed = 7-day average</div>':''}</div>
  <div class="grid"><div class="k"><span>Latest</span><b>${last==null?'–':f1(last)}</b></div><div class="k"><span>Change in period</span><b>${ch==null?'–':(ch>0?'+':'')+f1(ch)}</b></div><div class="k"><span>Average</span><b>${v.length?f1(avg(v)):'–'}</b></div><div class="k"><span>Best</span><b>${v.length?f1(Math.max(...v)):'–'}</b></div></div>`}
 // ---------- utils / router ----------
 const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
 function csv(k){const f=C[k].f;dl(k+'.csv',[['date',...f.map(x=>x[0])].join(','),...S[k].map(r=>[r.date,...f.map(x=>r[x[0]])].map(q).join(','))].join('\n'))}
 function dl(name,data){const u=URL.createObjectURL(new Blob([data]));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1e4)}
 function go(t){tab=t;render();scrollTo(0,0)}
-function render(){if(sb&&!user){login();return}const tabs=[['home','Home','◉'],['gym','Gym','▲'],['cond','Cond','♥'],['nut','Fuel','◍'],['body','Body','●'],['stats','Stats','◢'],['more','More','≡']];
- $('#nav').innerHTML=tabs.map(([k,t,i])=>`<a class="${tab===k||(k==='more'&&['match','test','inj','week'].includes(tab))?'on':''}" onclick="go('${k}')"><i>${i}</i>${t}</a>`).join('');
+function render(){if(sb&&!user){login();return}const tabs=[['home','Home','home'],['gym','Gym','barbell'],['cond','Cond','heart'],['nut','Fuel','bottle'],['body','Body','user'],['stats','Stats','chart-line'],['more','More','dots']];
+ $('#nav').innerHTML=tabs.map(([k,t,i])=>`<a class="${tab===k||(k==='more'&&['match','test','inj','week'].includes(tab))?'on':''}" onclick="go('${k}')"><i class="ti ti-${i}"></i>${t}</a>`).join('');
  $('#app').innerHTML=tab==='home'?home():tab==='gym'?gym():tab==='more'?more():tab==='stats'?stats():coll(tab);hdr()}
 init();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
