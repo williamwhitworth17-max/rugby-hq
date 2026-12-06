@@ -188,21 +188,23 @@ function csvF(){dl('food.csv',[['date','meal','name','kcal','protein','carbs','f
 // ---------- AI food estimate (Gemini free tier) ----------
 const GB='https://generativelanguage.googleapis.com/v1beta/';
 const GP='You are a nutrition estimator. Estimate the total calories and macros for the whole meal below, using typical UK portions (small handful of cheese about 30g, slice of ham about 25g, large egg about 70 kcal and 6g protein). Reply with JSON only: {"kcal":number,"p":number,"c":number,"f":number} with p, c and f in grams. Meal: ';
-async function gModel(){if(S.set.gmodel)return S.set.gmodel;const r=await fetch(GB+'models?pageSize=200',{headers:{'x-goog-api-key':S.set.gkey}});if(!r.ok)throw{st:r.status};const j=await r.json();
+const gKey=()=>(S.set.gkey||'').replace(/\s/g,'');
+async function gModel(){const r=await fetch(GB+'models?pageSize=200',{headers:{'x-goog-api-key':gKey()}});if(!r.ok)throw new Error('model list '+r.status);const j=await r.json();
  const c=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/gemini-[\d.]+-flash/.test(m.name)&&!/lite|image|tts|live|audio|embed|exp|thinking/.test(m.name)).map(m=>[parseFloat(m.name.match(/gemini-([\d.]+)-flash/)[1]),m.name.replace('models/','')]).sort((a,b)=>b[0]-a[0]||a[1].length-b[1].length);
- if(!c.length)throw{st:0};S.set.gmodel=c[0][1];save();return S.set.gmodel}
+ if(!c.length)throw new Error('no Flash model available for this key');S.set.gmodel=c[0][1];save();return S.set.gmodel}
+async function gCall(m,txt){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);
+ try{return await fetch(GB+'models/'+m+':generateContent',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','x-goog-api-key':gKey()},body:JSON.stringify({contents:[{parts:[{text:GP+txt}]}],generationConfig:{temperature:.2,responseMimeType:'application/json'}})})}finally{clearTimeout(to)}}
 async function aiEst(){const txt=$('#ff_name').value.trim(),msg=$('#aimsg');
  if(!txt){msg.textContent='Type what you ate first.';return}
- if(!S.set.gkey){msg.textContent='Add your free Gemini key in More first.';return}
+ if(!gKey()){msg.textContent='Add your free Gemini key in More first.';return}
  msg.textContent='Estimating…';
- for(let t=0;t<2;t++){try{const m=await gModel();
-  const r=await fetch(GB+'models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.set.gkey},body:JSON.stringify({contents:[{parts:[{text:GP+txt}]}],generationConfig:{temperature:.2,responseMimeType:'application/json'}})});
-  if(r.status===404&&t===0){S.set.gmodel='';continue}
-  if(r.status===429){msg.textContent='Free limit reached. Try again in a minute, or enter it manually.';return}
-  if(r.status===400||r.status===403){msg.textContent='Gemini rejected the key or request. Check the key in More.';return}
-  if(!r.ok)throw 0;const j=await r.json();const o=JSON.parse(j.candidates[0].content.parts.map(p=>p.text||'').join('').replace(/```json|```/g,'').trim());
-  ['kcal','p','c','f'].forEach(k=>$('#ff_'+k).value=Math.round(+o[k]||0));msg.textContent='AI estimate. Check the numbers, then add.';return}
- catch(e){msg.textContent=e&&e.st===403||e&&e.st===400?'Gemini rejected the key. Check it in More.':'Could not estimate. Check your connection and key, or enter it manually.';return}}}
+ try{let m=S.set.gmodel||'gemini-flash-latest',r=await gCall(m,txt);
+  if(r.status===404){m=await gModel();r=await gCall(m,txt)}
+  if(!r.ok){const e=await r.json().catch(()=>({}));const em=(e.error&&e.error.message)||'';msg.textContent=(r.status===429?'Free limit reached, try again soon. ':'Gemini error '+r.status+': ')+em.slice(0,160);return}
+  const j=await r.json(),cn=((j.candidates||[])[0]||{}).content;if(!cn||!cn.parts){msg.textContent='Gemini returned no answer'+(j.promptFeedback?' (blocked)':'')+'. Try rewording.';return}
+  const tx=cn.parts.map(p=>p.text||'').join('');let o;try{o=JSON.parse(tx.replace(/```json|```/g,'').trim())}catch(e){msg.textContent='Could not read the answer: '+tx.slice(0,100);return}
+  ['kcal','p','c','f'].forEach(k=>$('#ff_'+k).value=Math.round(+o[k]||0));msg.textContent='AI estimate. Check the numbers, then add.'}
+ catch(e){msg.textContent=e.name==='AbortError'?'Timed out after 30s. Try again.':'Network problem: '+(e.message||e)}}
 // ---------- weekly summary ----------
 function sumText(){const t=today(),a=dAdd(t,-6),inR=r=>r.date>=a&&r.date<=t,L=[],T=targets();const A=(arr,k)=>{const v=arr.filter(r=>r[k]!==''&&r[k]!=null&&!isNaN(+r[k])).map(r=>+r[k]);return v.length?f1(avg(v)):'n/a'};
  L.push(`WEEKLY SUMMARY ${a} to ${t}`,'');
